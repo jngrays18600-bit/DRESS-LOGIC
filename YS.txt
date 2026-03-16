@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Dress Logic – Find the Perfect Outfit for You</title>
+ <meta name="description" content="Dress Logic helps you discover outfit combinations based on height, body type, age, and occasion." />
+ <style>
+ :root{
+ --bg:#0b0d12;
+ --card:rgba(255,255,255,.06);
+ --card2:rgba(255,255,255,.10);
+ --text:rgba(255,255,255,.92);
+ --muted:rgba(255,255,255,.70);
+ --line:rgba(255,255,255,.14);
+ --accent:#a78bfa; /* violet */
+ --accent2:#22c55e; /* green */
+ --shadow: 0 24px 80px rgba(0,0,0,.55);
+ --radius: 20px;
+ --radius2: 14px;
+ --max: 1100px;
+ --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+ }
+
+ *{box-sizing:border-box}
+ html,body{height:100%}
+ body{
+ margin:0;
+ font-family:var(--font);
+ color:var(--text);
+ background:
+ radial-gradient(1200px 800px at 10% 10%, rgba(167,139,250,.22), transparent 55%),
+ radial-gradient(1000px 700px at 90% 20%, rgba(34,197,94,.16), transparent 55%),
+ radial-gradient(900px 700px at 50% 100%, rgba(59,130,246,.10), transparent 55%),
+ var(--bg);
+ line-height:1.45;
+ }
+
+ a{color:inherit}
+ .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 70px}
+ .topbar{
+ display:flex; align-items:center; justify-content:space-between;
+ gap:14px; padding:10px 0 24px;
+ }
+ .brand{
+ display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px;
+ }
+ .logo{
+ width:34px; height:34px; border-radius:12px;
+ background: linear-gradient(135deg, var(--accent), #60a5fa 55%, var(--accent2));
+ box-shadow: 0 10px 30px rgba(167,139,250,.25);
+ }
+ .badge{
+ font-size:12px; color:var(--muted);
+ padding:6px 10px; border:1px solid var(--line);
+ border-radius:999px; background: rgba(255,255,255,.04);
+ }
+
+ .hero{
+ display:grid; gap:18px;
+ grid-template-columns: 1.2fr .8fr;
+ align-items:stretch;
+ margin-top:6px;
+ }
+ @media (max-width: 900px){
+ .hero{grid-template-columns:1fr}
+ }
+
+ .heroCard{
+ border:1px solid var(--line);
+ background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+ border-radius:var(--radius);
+ padding:26px;
+ box-shadow: var(--shadow);
+ position:relative;
+ overflow:hidden;
+ }
+ .heroCard:before{
+ content:"";
+ position:absolute; inset:-2px;
+ background: radial-gradient(600px 260px at 10% 0%, rgba(167,139,250,.18), transparent 60%),
+ radial-gradient(520px 240px at 90% 20%, rgba(34,197,94,.12), transparent 60%);
+ pointer-events:none;
+ }
+ .heroInner{position:relative}
+ h1{
+ margin:0 0 8px;
+ font-size: clamp(28px, 3.3vw, 44px);
+ line-height:1.08;
+ letter-spacing:-.5px;
+ }
+ .sub{
+ margin:0 0 18px;
+ color:var(--muted);
+ font-size: clamp(14px, 1.4vw, 17px);
+ max-width: 55ch;
+ }
+ .ctaRow{
+ display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+ margin-top:14px;
+ }
+ .btn{
+ appearance:none; border:0; cursor:pointer;
+ padding: 12px 16px;
+ border-radius: 999px;
+ font-weight: 700;
+ letter-spacing:.2px;
+ display:inline-flex; align-items:center; justify-content:center;
+ gap:10px;
+ transition: transform .12s ease, background .12s ease, box-shadow .12s ease, opacity .12s ease;
+ user-select:none;
+ text-decoration:none;
+ }
+ .btn:active{transform: translateY(1px)}
+ .btnPrimary{
+ background: linear-gradient(135deg, var(--accent), #60a5fa 55%, var(--accent2));
+ color: #0b0d12;
+ box-shadow: 0 16px 45px rgba(167,139,250,.25);
+ }
+ .btnPrimary:hover{opacity:.95}
+ .btnGhost{
+ background: rgba(255,255,255,.06);
+ border:1px solid var(--line);
+ color: var(--text);
+ }
+ .btnGhost:hover{background: rgba(255,255,255,.08)}
+ .hint{
+ font-size:12.5px; color:var(--muted);
+ }
+
+ .sideCard{
+ border:1px solid var(--line);
+ background: rgba(255,255,255,.05);
+ border-radius:var(--radius);
+ padding:20px;
+ box-shadow: var(--shadow);
+ display:grid; gap:14px;
+ }
+ .kpiGrid{display:grid; gap:10px; grid-template-columns: repeat(2, minmax(0,1fr));}
+ .kpi{
+ border:1px solid rgba(255,255,255,.10);
+ background: rgba(0,0,0,.12);
+ border-radius: 16px;
+ padding: 12px;
+ min-height: 84px;
+ }
+ .kpi b{display:block; font-size:18px; margin-bottom:4px}
+ .kpi span{color:var(--muted); font-size:12.5px}
+ .pillRow{display:flex; flex-wrap:wrap; gap:8px}
+ .pill{
+ font-size:12px; color:var(--muted);
+ padding:7px 10px;
+ border-radius:999px;
+ border:1px solid rgba(255,255,255,.12);
+ background: rgba(255,255,255,.04);
+ }
+
+ .section{
+ margin-top: 18px;
+ border:1px solid var(--line);
+ background: rgba(255,255,255,.04);
+ border-radius: var(--radius);
+ box-shadow: var(--shadow);
+ overflow:hidden;
+ }
+ .sectionHead{
+ display:flex; align-items:center; justify-content:space-between; gap:14px;
+ padding: 18px 18px 12px;
+ border-bottom:1px solid rgba(255,255,255,.08);
+ background: rgba(0,0,0,.10);
+ }
+ .sectionHead h2{margin:0; font-size:16px; letter-spacing:.2px}
+ .sectionBody{padding: 16px 18px 18px}
+
+ form{
+ display:grid;
+ gap: 12px;
+ grid-template-columns: repeat(2, minmax(0,1fr));
+ }
+ @media (max-width: 720px){
+ form{grid-template-columns:1fr}
+ }
+ label{
+ display:block;
+ font-size:12.5px;
+ color: var(--muted);
+ margin: 0 0 6px;
+ }
+ select{
+ width:100%;
+ padding: 12px 12px;
+ border-radius: 14px;
+ border: 1px solid rgba(255,255,255,.14);
+ background: rgba(0,0,0,.20);
+ color: var(--text);
+ outline: none;
+ }
+ select:focus{border-color: rgba(167,139,250,.55); box-shadow: 0 0 0 4px rgba(167,139,250,.12)}
+ .full{grid-column:1 / -1}
+ .formActions{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+ .note{
+ color: var(--muted);
+ font-size: 12.5px;
+ }
+
+ .results{
+ display:none;
+ margin-top: 16px;
+ border-top: 1px solid rgba(255,255,255,.08);
+ padding-top: 16px;
+ }
+ .summary{
+ display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 12px;
+ }
+ .chip{
+ font-size:12px;
+ padding:6px 10px;
+ border-radius:999px;
+ background: rgba(167,139,250,.12);
+ border: 1px solid rgba(167,139,250,.20);
+ color: rgba(255,255,255,.88);
+ }
+ .grid{
+ display:grid; gap:12px;
+ grid-template-columns: repeat(3, minmax(0,1fr));
+ }
+ @media (max-width: 980px){ .grid{grid-template-columns: repeat(2, minmax(0,1fr));}}
+ @media (max-width: 650px){ .grid{grid-template-columns: 1fr;}}
+ .outfit{
+ border: 1px solid rgba(255,255,255,.12);
+ border-radius: 18px;
+ background: rgba(0,0,0,.14);
+ padding: 14px;
+ display:grid; gap:10px;
+ }
+ .outfit h3{
+ margin:0;
+ font-size: 14.5px;
+ letter-spacing:.2px;
+ display:flex; align-items:center; justify-content:space-between; gap:10px;
+ }
+ .tag{
+ font-size:11px;
+ padding:4px 8px;
+ border-radius:999px;
+ border:1px solid rgba(255,255,255,.12);
+ color: var(--muted);
+ background: rgba(255,255,255,.04);
+ white-space:nowrap;
+ }
+ .outfit ul{margin:0; padding-left: 18px; color: rgba(255,255,255,.86)}
+ .outfit li{margin:4px 0}
+ .tiny{font-size:12px; color:var(--muted)}
+ footer{
+ margin-top: 22px;
+ color: var(--muted);
+ font-size: 12px;
+ text-align:center;
+ }
+ </style>
+</head>
+<body>
+ <div class="wrap">
+ <div class="topbar">
+ <div class="brand" aria-label="Dress Logic">
+ <div class="logo" aria-hidden="true"></div>
+ <div>Dress Logic</div>
+ </div>
+ <div class="badge">Modern • Clean • Mobile‑friendly</div>
+ </div>
+
+ <div class="hero" id="home">
+ <section class="heroCard">
+ <div class="heroInner">
+ <h1>Dress Logic – Find the Perfect Outfit for You</h1>
+ <p class="sub">Get clothing combinations based on your height, body type, age, and occasion.</p>
+
+ <div class="ctaRow">
+ <button class="btn btnPrimary" id="startBtn" type="button">Find My Outfit <span aria-hidden="true">→</span></button>
+ <a class="btn btnGhost" href="#finder">Outfit Finder</a>
+ <div class="hint">Instant outfit ideas. No sign‑up.</div>
+ </div>
+ </div>
+ </section>
+
+ <aside class="sideCard" aria-label="How it works">
+ <div class="kpiGrid">
+ <div class="kpi"><b>12+</b><span>Outfit combos per search</span></div>
+ <div class="kpi"><b>5</b><span>Occasions supported</span></div>
+ <div class="kpi"><b>4</b><span>Body types considered</span></div>
+ <div class="kpi"><b>4</b><span>Height bands</span></div>
+ </div>
+ <div class="pillRow">
+ <span class="pill">Proportions-first styling</span>
+ <span class="pill">Age-appropriate options</span>
+ <span class="pill">Color + fit suggestions</span>
+ <span class="pill">Quick upgrades</span>
+ </div>
+ <div class="tiny">Tip: Try different occasions to see how the same base pieces can be remixed.</div>
+ </aside>
+ </div>
+
+ <section class="section" id="finder">
+ <div class="sectionHead">
+ <h2>Outfit Finder</h2>
+ <a class="btn btnGhost" href="#home">Back to top</a>
+ </div>
+
+ <div class="sectionBody">
+ <form id="outfitForm" autocomplete="off">
+ <div>
+ <label for="gender">Gender</label>
+ <select id="gender" required>
+ <option value="Male">Male</option>
+ <option value="Female">Female</option>
+ </select>
+ </div>
+
+ <div>
+ <label for="height">Height</label>
+ <select id="height" required>
+ <option value="Below 5'5">Below 5'5</option>
+ <option value="5'5 – 5'9">5'5 – 5'9</option>
+ <option value="5'9 – 6'0">5'9 – 6'0</option>
+ <option value="Above 6'0">Above 6'0</option>
+ </select>
+ </div>
+
+ <div>
+ <label for="body">Body Type</label>
+ <select id="body" required>
+ <option value="Slim">Slim</option>
+ <option value="Athletic">Athletic</option>
+ <option value="Average">Average</option>
+ <option value="Heavy">Heavy</option>
+ </select>
+ </div>
+
+ <div>
+ <label for="age">Age Group</label>
+ <select id="age" required>
+ <option value="15–20">15–20</option>
+ <option value="21–30">21–30</option>
+ <option value="31–40">31–40</option>
+ <option value="40+">40+</option>
+ </select>
+ </div>
+
+ <div class="full">
+ <label for="occasion">Occasion</label>
+ <select id="occasion" required>
+ <option value="Casual">Casual</option>
+ <option value="Party">Party</option>
+ <option value="Formal">Formal</option>
+ <option value="Wedding">Wedding</option>
+ <option value="Traditional">Traditional</option>
+ </select>
+ </div>
+
+ <div class="full formActions">
+ <button class="btn btnPrimary" type="submit">Show Recommendations</button>
+ <button class="btn btnGhost" type="button" id="randomBtn">Surprise Me</button>
+ <span class="note">Recommendations are generated automatically based on your selections.</span>
+ </div>
+ </form>
+
+ <div class="results" id="results" aria-live="polite">
+ <div class="summary" id="summary"></div>
+ <div class="grid" id="grid"></div>
+ </div>
+ </div>
+ </section>
+
+ <footer>
+ © <span id="year"></span> Dress Logic. Styling suggestions are guidelines—wear what feels like you.
+ </footer>
+ </div>
+
+ <script>
+ const $ = (id) => document.getElementById(id);
+
+ const startBtn = $("startBtn");
+ const form = $("outfitForm");
+ const results = $("results");
+ const summary = $("summary");
+ const grid = $("grid");
+ const randomBtn = $("randomBtn");
+
+ $("year").textContent = new Date().getFullYear();
+
+ startBtn.addEventListener("click", () => {
+ document.querySelector("#finder").scrollIntoView({behavior:"smooth", block:"start"});
+ $("gender").focus({preventScroll:true});
+ });
+
+ randomBtn.addEventListener("click", () => {
+ const pick = (sel) => {
+ const el = $(sel);
+ const i = Math.floor(Math.random() * el.options.length);
+ el.selectedIndex = i;
+ };
+ pick("gender"); pick("height"); pick("body"); pick("age"); pick("occasion");
+ form.requestSubmit();
+ });
+
+ function chipsFromState(state){
+ const items = [
+ `Gender: ${state.gender}`,
+ `Height: ${state.height}`,
+ `Body: ${state.body}`,
+ `Age: ${state.age}`,
+ `Occasion: ${state.occasion}`
+ ];
+ summary.innerHTML = items.map(t => `<span class="chip">${escapeHtml(t)}</span>`).join("");
+ }
+
+ function escapeHtml(str){
+ return String(str).replace(/[&<>"']/g, (m)=>({ "&":"&","<":"<",">":">",'"':""","'":"'" }[m]));
+ }
+
+ // --- Recommendation engine
